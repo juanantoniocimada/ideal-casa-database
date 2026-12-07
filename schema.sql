@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS properties (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
