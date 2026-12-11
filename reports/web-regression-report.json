@@ -1,0 +1,10 @@
+{
+  "status": "OK",
+  "propertyId": 308,
+  "reference": "13302",
+  "webUrl": "http://www.ideal-casa.es/venta-piso-ronda-13302.html",
+  "databaseRecord": "ps_product/456 → properties/308",
+  "screenshot": "evidence/busqueda-referencia-13302.png",
+  "photosScreenshot": "evidence/fotos-verificadas.png",
+  "video": "evidence/ideal-casa-13302-regression.webm"
+}

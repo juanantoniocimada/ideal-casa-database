@@ -1,0 +1,75 @@
+{
+  "status": "OK",
+  "checks": {
+    "row_counts": {
+      "properties": 447,
+      "categories": 81,
+      "property_categories": 462,
+      "property_features": 1660,
+      "property_images": 7154
+    },
+    "foreign_key_violations": 0,
+    "source_mappings": {
+      "products": 447,
+      "categories": 81,
+      "features": 1660,
+      "images": 7154
+    },
+    "product_content_checked": 447,
+    "category_associations_match": true,
+    "feature_values_match": true,
+    "images_missing_local_count": 10,
+    "numeric_jpgs_without_ps_image_relation": {
+      "count": 0,
+      "ids": []
+    },
+    "images_missing_local_ids": [
+      7678,
+      7679,
+      7680,
+      7681,
+      7683,
+      7684,
+      7685,
+      7686,
+      7964,
+      11033
+    ],
+    "products_without_images": 9,
+    "zero_prices": {
+      "source": 294,
+      "destination": 294
+    },
+    "orphan_product_ids": {
+      "source": [
+        587,
+        618
+      ],
+      "preserved_in_issues": [
+        587,
+        618
+      ]
+    },
+    "approved_operation_conflicts_null": {
+      "product_ids": [
+        155,
+        221,
+        456,
+        561,
+        588,
+        649,
+        665
+      ],
+      "violations": []
+    },
+    "approved_discrepancies_expected": 21,
+    "reference_13302": {
+      "source_product_456_property_id": 308,
+      "all_matching_property_ids": [
+        308
+      ],
+      "mapped_product_has_reference": true
+    }
+  },
+  "errors": []
+}

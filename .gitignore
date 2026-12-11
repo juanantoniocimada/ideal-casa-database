@@ -2,3 +2,5 @@ data/*
 !data/.gitkeep
 .venv/
 
+
+node_modules/

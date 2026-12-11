@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  },
+  "scripts": {
+    "test:visual": "node scripts/e2e/run-regression.mjs"
+  }
+}

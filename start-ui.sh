@@ -9,4 +9,5 @@ fi
 
 mkdir -p data
 sqlite3 data/ideal-casa.sqlite < schema.sql
-exec .venv/bin/datasette serve --host 127.0.0.1 --port 8001 --setting allow_download off data/ideal-casa.sqlite
+port=${DATASSETTE_PORT:-8001}
+exec .venv/bin/datasette serve --host 127.0.0.1 --port "$port" --setting allow_download off data/ideal-casa.sqlite

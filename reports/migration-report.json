@@ -1,0 +1,24 @@
+{
+  "products_source": 447,
+  "products_migrated": 447,
+  "categories_source": 81,
+  "category_links_source": 464,
+  "category_links_migrated": 462,
+  "features_source": 1668,
+  "features_migrated": 1660,
+  "images_source": 7154,
+  "images_migrated": 7154,
+  "images_present_local": 7144,
+  "images_missing_local": 10,
+  "numeric_jpgs_without_ps_image_relation": [],
+  "products_without_images": 9,
+  "approved_discrepancy_rows": 21,
+  "migration_issue_rows": 31,
+  "orphan_product_ids": [
+    587,
+    618
+  ],
+  "source_sha256": "1ba761d5e1057c712adea130f77ce0c5d7f5e203de23be71c6b9af005a417b50",
+  "destination": "/Users/juanantonioduranramirez/Documents/ideal-casa/ideal-casa-database/data/ideal-casa.sqlite",
+  "source_read_only": true
+}
