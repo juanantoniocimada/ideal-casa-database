@@ -17,6 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from dump_reader import dict_rows
+from extract_areas import populate_areas
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DUMP = ROOT / "ideal-casa-database-source/chicoind_ideal.sql"
@@ -284,6 +285,38 @@ def migrate(dump: Path, database: Path, media_root: Path, discrepancy_path: Path
                     insert_issue(conn,None,"relacion_huerfana","ps_feature_product",f"{old_p}:feature:{row['id_feature']}:{row['id_feature_value']}",str(row['id_feature']),str(row['id_feature_value']),
                                  "Asociación de característica sin ps_product correspondiente; se conserva como incidencia sin inmueble destino.")
 
+        area_report = populate_areas(conn)
+
+        # Intent 010 (confirmado por usuario 2026-12-20): destacados de portada según copy aportado.
+        featured_source_refs = [
+            '1391','13716','14230','13947','14299','14367','14330','14370','13648','14240','14379','13969','14393','165'
+        ]
+        for position, ref in enumerate(featured_source_refs, start=1):
+            conn.execute(
+                "UPDATE properties SET is_featured=1, featured_position=? WHERE source_reference=?",
+                (position, ref),
+            )
+        home_featured_text = """Ideal Casa inmobiliaria Ronda es una empresa joven, emprendedora e innovadora que vio la luz en el año 2007. Con un equipo profesional experimentado en el sector y altamente cualificado desarrolló con sus respectivas funciones el impecable funcionamiento de una empresa dedicada a la venta y alquiler de inmuebles. Un equipo muy humano que además de amar su labor en la empresa saben localizar rápidamente las necesidades del cliente y así ahorrarle tiempo de ver inmuebles que se ajustan muy poco a su perfil.
+
+La empresa nace en la ciudad Ronda aunque trabaja en varios municipios más, con la finalidad de ayudar a todos los clientes en la difícil y ardua tarea de comprar o alquilar un inmueble que satisfaga plenamente sus necesidades y expectativas.
+
+Nuestro principal objetivo es que todas aquellas personas que opten por Ideal Casa se desentiendan por completo de los trámites burocráticos necesarios para comprar o alquilar un inmueble. Ideal Casa también durante la etapa de contratación sigue rigurosamente una serie de normas y filtros para evitar en un caso u otro que el inmueble esté libre de cargas o gravámenes, y así compre o alquile con garantías evitando cualquier desagradable sorpresa.
+
+Otro de los objetivos fundamentales en nuestra empresa, es lograr la satisfacción de ambas partes protegiendo sus intereses personales y patrimoniales de forma honesta y profesional. Desde el inicio de contratación hasta el final, ambas partes podrán disponer de una impoluta claridad y transparencia que convierte a Ideal Casa en una inmobiliaria en Ronda donde depositar toda su confianza.
+
+Nuestro departamento jurídico especializado se encargará de solventar cualquier conflicto que obstaculice la compra o alquiler del inmueble. Departamento que también se encarga de tramitar financiación e hipoteca con las mejores condiciones del mercado, así como trámites posteriores de notaría e inscripción en el registro de la propiedad. Este servicio jurídico ofrece asesoramiento gratuito y personalizado para resolver cualquier tipo de cuestión a todos nuestros clientes.
+
+En nuestra empresa contamos con un amplio catálogo de inmuebles en los que podemos encontrar viviendas de cualquier tipo, locales para su negocio...etc. Nuestra enriquecida cartera de inmuebles es de calidad gracias al disciplinado y riguroso criterio de nuestros profesionales.
+
+Una de las cosas que más ha unido a los socios, Alejando Rodríguez y Esther Fernández además de la lealtad y la ambición, es la convicción de que la mejor publicidad para su negocio es la que pueden proporcionar nuestros clientes refiriéndose a un producto de calidad incluyendo un trato cordial, profesional, honesto y sobretodo personalizado.
+
+Por último apuntar que todo el esfuerzo de nuestro equipo de trabajo será máximo para alcanzar así la confianza de nuestros clientes y poder brindarles todo nuestro tiempo y dedicación para conseguir como siempre el mejor de los resultados."""
+        conn.execute(
+            "INSERT INTO site_content(key,value,updated_at) VALUES('home_featured_text',?,CURRENT_TIMESTAMP) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=CURRENT_TIMESTAMP",
+            (home_featured_text,),
+        )
+
         conn.commit()
         conn.execute("PRAGMA foreign_key_check")
         violations = conn.fetchall() if False else []
@@ -320,6 +353,7 @@ def migrate(dump: Path, database: Path, media_root: Path, discrepancy_path: Path
         "numeric_jpgs_without_ps_image_relation": sorted(local_numeric_jpgs-all_source_image_ids),
         "products_without_images": len(pmap)-len({int(r['id_product']) for r in linked_images}),
         "approved_discrepancy_rows": len(parse_issue_report(discrepancy_path)), "migration_issue_rows": sqlite3.connect(database).execute("SELECT COUNT(*) FROM migration_issues").fetchone()[0], "orphan_product_ids": sorted(set(int(r['id_product']) for r in category_products + feature_products)-set(pmap)),
+        "areas_built_filled": area_report["built_area_m2"], "areas_plot_filled": area_report["plot_area_m2"], "areas_not_extracted": len(area_report["not_extracted"]),
         "source_sha256": hashlib.sha256(dump.read_bytes()).hexdigest(),
         "destination": str(database), "source_read_only": True,
     }

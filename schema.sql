@@ -13,7 +13,9 @@ CREATE TABLE IF NOT EXISTS properties (
   price_source NUMERIC,
   active_source INTEGER NOT NULL CHECK (active_source IN (0, 1)),
   built_area_m2 REAL,
-  plot_area_m2 REAL
+  plot_area_m2 REAL,
+  is_featured INTEGER NOT NULL DEFAULT 0 CHECK (is_featured IN (0, 1)),
+  featured_position INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_properties_source_reference ON properties(source_reference);
 CREATE INDEX IF NOT EXISTS idx_properties_type_operation_locality ON properties(property_type, operation, locality);
@@ -105,6 +107,14 @@ VALUES
   ('elevator', 'Ascensor', 'boolean', NULL, '["eq"]', 1, 1, 30),
   ('pool', 'Piscina', 'boolean', NULL, '["eq"]', 1, 1, 40);
 INSERT OR IGNORE INTO schema_migrations(version) VALUES ('001_backend_catalog');
+
+CREATE TABLE IF NOT EXISTS site_content (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES ('003_featured_portada');
+
 
 CREATE TABLE IF NOT EXISTS agency_profile (
   id INTEGER PRIMARY KEY CHECK (id = 1),
